@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel — the Solana token watchdog that never sleeps</title>
+<meta name="description" content="7-signal due diligence on any Solana token in ~30s. 10-token watchlists, 15-min re-checks, flip alerts with a full decision log. Every figure linked to its CoinGecko source. Research-only — never trades.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='%234cc2ff'/><circle cx='50' cy='50' r='16' fill='%230b0f14'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">◉</span>
+    <div>
+      <h1>SENTINEL</h1>
+      <p class="tag">The Solana token watchdog that never sleeps</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="pill">7 signals · 0–100 score · PASS / CAUTION / FAIL</span>
+    <span class="pill dim">Research-only — never moves funds</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>Due diligence on any Solana token in ~30 seconds.</h2>
+    <p>Sentinel scores a token on 7 live signals — price action, liquidity, holder
+    concentration, mint/freeze authority, LP evidence, age, and category comparables —
+    then <strong>keeps watching</strong> and only shouts when the verdict flips.
+    Every figure links to its exact CoinGecko / GeckoTerminal / Solana source.</p>
+  </section>
+
+  <section class="panel" id="check-panel">
+    <h3>🔍 Check a token</h3>
+    <div class="check-row">
+      <input id="token-input" type="text" placeholder="Mint address or ticker — try BONK, WIF, JUP, RAY or BUFFETT" autocomplete="off" spellcheck="false">
+      <button id="check-btn" class="btn primary">Check token</button>
+    </div>
+    <div class="presets" id="presets"></div>
+    <details class="key-details">
+      <summary>Optional: CoinGecko API key (unlocks native /onchain/* endpoints)</summary>
+      <p class="muted">Sentinel works fully without a key. If you have a free CoinGecko Demo key,
+      paste it here — it stays in this page's memory only, is never stored or sent anywhere else.
+      <a href="https://www.coingecko.com/en/api/pricing" target="_blank" rel="noopener">Get a free key →</a></p>
+      <div class="check-row">
+        <input id="cg-key" type="password" placeholder="CoinGecko API key (optional)" autocomplete="off">
+        <button id="cg-key-btn" class="btn">Use key for this session</button>
+      </div>
+      <p class="muted" id="cg-key-status">Key mode: <strong>demo (no key)</strong> — on-chain data via GeckoTerminal.</p>
+    </details>
+    <div id="trace" class="trace" hidden></div>
+    <div id="result"></div>
+  </section>
+
+  <section class="panel" id="watch-panel">
+    <h3>👁 Watchlist — 10 tokens, re-checked on your schedule</h3>
+    <p class="muted">Runs the same 7-signal check on each token and appends every run to the
+    decision log below. A <strong>FLIP ALERT</strong> appears only when a verdict changes.
+    State lives in your browser (localStorage) — nothing leaves your machine.</p>
+    <div class="watch-controls">
+      <button id="watch-run-btn" class="btn primary">Run watch pass now</button>
+      <button id="watch-auto-btn" class="btn">Auto re-check every 15 min: OFF</button>
+      <button id="watch-clear-btn" class="btn danger">Clear log &amp; state</button>
+      <span class="muted" id="watch-status"></span>
+    </div>
+    <div id="watch-grid" class="watch-grid"></div>
+  </section>
+
+  <section class="panel" id="log-panel">
+    <h3>📋 Decision log</h3>
+    <p class="muted">Every check, timestamped, with score, verdict, and the previous verdict —
+    so a flip is always explainable after the fact.</p>
+    <div class="log-controls">
+      <button id="log-export-btn" class="btn">Download log (.jsonl)</button>
+    </div>
+    <table class="log-table">
+      <thead><tr><th>Time (UTC)</th><th>Token</th><th>Score</th><th>Verdict</th><th>Prev</th><th>Price</th><th>Note</th></tr></thead>
+      <tbody id="log-body"><tr><td colspan="7" class="muted">No checks yet — run a check or a watch pass.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="panel" id="how-panel">
+    <h3>⚙️ How it works</h3>
+    <ol class="how">
+      <li><strong>Tool 1 — GeckoTerminal token:</strong> live price, FDV, market cap.</li>
+      <li><strong>Tool 2 — GeckoTerminal pools:</strong> liquidity, pool age, buy/sell flow.</li>
+      <li><strong>Tool 3 — Solana RPC:</strong> mint &amp; freeze authority, supply, largest holders.</li>
+      <li><strong>Tool 4 — CoinGecko markets + 7d chart:</strong> rank, 24h/7d change, volatility.</li>
+      <li><strong>Tool 5 — CoinGecko Solana-ecosystem category:</strong> FDV vs the category median.</li>
+    </ol>
+    <p class="muted">Verdict: <strong>≥70 PASS</strong>, <strong>40–69 CAUTION</strong>, <strong>&lt;40 FAIL</strong>.
+    Live mint authority caps the score at 59; liquidity under $5k caps it at 39.
+    Unknown data scores neutral and is flagged — never invented. Rate-limit aware: backs off on 429.</p>
+    <h4>Guardrails</h4>
+    <ul class="guard">
+      <li>Read-only. Sentinel never trades, never moves funds, never asks for a wallet.</li>
+      <li>No API key required. Keys are optional, in-memory only, never committed (see <code>.env.example</code>).</li>
+      <li>Every agent action is logged with timestamp, inputs, and tool results.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>
+  · On-chain data by <a href="https://www.geckoterminal.com/" target="_blank" rel="noopener">GeckoTerminal</a> (CoinGecko's on-chain API)
+  · Authorities &amp; holders via <a href="https://solana.com/docs" target="_blank" rel="noopener">Solana RPC</a>.
+  Prices are indicative, not financial advice. Sentinel is research-only.</p>
+  <p><a href="https://github.com/Gemmahadi/long-tail-sentinel" target="_blank" rel="noopener">Source on GitHub</a> ·
+  CLI: <code>node agent.mjs check BONK</code> · Built for the Long Tail hackathon (CoinGecko API × Superteam), Dec 2026.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

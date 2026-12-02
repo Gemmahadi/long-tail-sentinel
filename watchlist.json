@@ -1,0 +1,16 @@
+// Sentinel watchlist — up to 10 tokens. Each entry is checked on every
+// watch pass (default every 15 min). Flip alerts fire only when the verdict
+// changes. Mints verified against CoinGecko /coins/{id} platforms.solana
+// on 2 Dec 2026 (WIF's real mint ends "...65zcjm" — a truncated mint 404s).
+[
+  { "ticker": "BONK", "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "note": "Solana memecoin, established" },
+  { "ticker": "WIF", "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm", "note": "dogwifhat" },
+  { "ticker": "JUP", "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN", "note": "Jupiter DEX aggregator" },
+  { "ticker": "RAY", "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R", "note": "Raydium AMM" },
+  { "ticker": "SOL", "mint": "So11111111111111111111111111111111111111112", "note": "Wrapped SOL" },
+  { "ticker": "TRUMP", "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN", "note": "OFFICIAL TRUMP" },
+  { "ticker": "USELESS", "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk", "note": "Useless Coin" },
+  { "ticker": "BUFFETT", "mint": "GeGrjnLfeHs5snvTRrVZMcHjtKbceiZ5iLa2m8Uvpump", "note": "Fresh low-cap (created 1 Dec 2026, FDV ~$116k) — expect CAUTION/FAIL" },
+  { "ticker": "STONK", "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx", "note": "Mid-cap trending" },
+  { "ticker": "CLAUDIA", "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM", "note": "Mid-cap trending" }
+]
